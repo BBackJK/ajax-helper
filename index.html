@@ -1,0 +1,52 @@
+<html>
+  <head>
+    <title>테스터</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.0/axios.min.js" integrity="sha512-aoTNnqZcT8B4AmeCFmiSnDlc4Nj/KPaZyB5G7JnOnUEkdNpCZs1LCankiYi01sLTyWy+m2P+W4XM+BuQ3Q4/Dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="./core.js"></script>
+  </head>
+  
+  <body>
+    <div>Index</div>
+  </body>
+
+
+
+  <script>
+
+    HTTP.get('https://cat-fact.herokuapp.com/facts/random')
+      .payload({
+        animal_type: 'cat',
+        amount: 2
+      })
+      .onBefore(function () {
+        console.log('is before !!');
+      })
+      .onSuccess(function (data) {
+        console.log('is success !!');
+        console.log(data);
+      })
+      .onDone(function () {
+        console.log('is done !!');
+      }) 
+      .call();
+    ;
+    // console.log(HTTP.get('https://cat-fact.herokuapp.com/facts/random'));
+    // const httpInstance = new HTTP();
+    // httpInstance
+    //   .get('https://cat-fact.herokuapp.com/facts/random')
+      // .payload({
+      //   animal_type: 'cat',
+      //   amount: 2
+      // })
+      // .onBefore(function () {
+      //   console.log('is before !!');
+      // })
+      // .onSuccess(function (data) {
+      //   console.log('is success !!');
+      //   console.log(data);
+      // })
+      // .onDone(function (){
+      // }) 
+      // .call();
+  </script>
+</html>
